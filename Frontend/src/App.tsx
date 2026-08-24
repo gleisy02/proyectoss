@@ -8,6 +8,7 @@ import {
   obtenerPaginados,
   obtenerTodos,
 } from './api';
+import Header from './components/Header';
 import Resumen from './components/Resumen';
 import ListaMovimientos from './components/ListaMovimientos';
 import ModalForm from './components/ModalForm';
@@ -104,48 +105,45 @@ function App() {
   }
 
   return (
-    <div className="app">
-      <header className="header">
-        <h1>Finanzas Personales</h1>
-        <button className="btn btn-primario" onClick={() => setFormState({ modo: 'crear' })}>
-          + Nuevo movimiento
-        </button>
-      </header>
+    <>
+      <Header onNuevo={() => setFormState({ modo: 'crear' })} />
 
-      {notificacion && <div className="notificacion">{notificacion}</div>}
+      <div className="app">
+        {notificacion && <div className="notificacion">{notificacion}</div>}
 
-      <Resumen movimientos={todos} />
+        <Resumen movimientos={todos} />
 
-      <ListaMovimientos
-        movimientos={movimientos}
-        page={page}
-        maxPages={maxPages}
-        hasPrevious={hasPrevious}
-        hasNext={hasNext}
-        loading={loading}
-        onPageChange={cambiarPagina}
-        onFilter={cambiarFiltro}
-        onEdit={(movimiento) => setFormState({ modo: 'editar', movimiento })}
-        onDelete={setEliminar}
-      />
-
-      {formState && (
-        <ModalForm
-          modo={formState.modo}
-          movimiento={formState.movimiento}
-          onClose={() => setFormState(null)}
-          onSubmit={manejarGuardar}
+        <ListaMovimientos
+          movimientos={movimientos}
+          page={page}
+          maxPages={maxPages}
+          hasPrevious={hasPrevious}
+          hasNext={hasNext}
+          loading={loading}
+          onPageChange={cambiarPagina}
+          onFilter={cambiarFiltro}
+          onEdit={(movimiento) => setFormState({ modo: 'editar', movimiento })}
+          onDelete={setEliminar}
         />
-      )}
 
-      {eliminar && (
-        <ModalConfirmar
-          movimiento={eliminar}
-          onClose={() => setEliminar(null)}
-          onConfirm={manejarEliminar}
-        />
-      )}
-    </div>
+        {formState && (
+          <ModalForm
+            modo={formState.modo}
+            movimiento={formState.movimiento}
+            onClose={() => setFormState(null)}
+            onSubmit={manejarGuardar}
+          />
+        )}
+
+        {eliminar && (
+          <ModalConfirmar
+            movimiento={eliminar}
+            onClose={() => setEliminar(null)}
+            onConfirm={manejarEliminar}
+          />
+        )}
+      </div>
+    </>
   );
 }
 

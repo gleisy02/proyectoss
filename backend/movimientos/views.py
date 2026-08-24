@@ -339,20 +339,8 @@ def Paginators(request):
 
             page_obj = paginator.page(page)
 
-        if page == total_pages:
-
-            button_previous = True
-            button_next = False
-
-        elif page <= 1:
-
-            button_previous = False
-            button_next = True
-
-        elif page < total_pages:
-
-            button_previous = True
-            button_next = True
+        button_previous = page > 1
+        button_next = page < total_pages
 
         serializer = MovimientoSerializer(
             page_obj,
